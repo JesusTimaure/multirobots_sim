@@ -191,7 +191,7 @@ export __GLX_VENDOR_LIBRARY_NAME=nvidia
 
 If you want to open multiple terminal windows going to the same Docker container, run:
 ```
-docker exec -it multirobots-sim bash
+docker exec -it multirobots_sim bash
 ```
 
 ### -&nbsp; Compile the first time (or after rebuilding the docker image) &nbsp;:
@@ -268,7 +268,6 @@ Launch arguments &nbsp;:
 | `nb_summits` | int | 0 | Choose the number of Summit XL to spawn |
 | `nb_drones` | int | 1 | Choose the number of drones to spawn |
 | `nb_rangers` | int | 0 | Choose the number of ranger_mini to spawn |
-| `nb_rangers` | int | 0 | Choose the number of ranger_mini to spawn |
 
 Command (example) &nbsp;:
 
@@ -303,7 +302,7 @@ Node arguments &nbsp;:
 Command (example) &nbsp;:
 
 ```
-ros2 run gazebo_sim px4_teleop --ros-args -p drone_id:1
+ros2 run gazebo_sim px4_teleop --ros-args -p drone_id:=1
 ```
 
 - **Run follow path nodes &nbsp;:**
