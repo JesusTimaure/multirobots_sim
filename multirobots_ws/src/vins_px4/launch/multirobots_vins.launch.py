@@ -256,7 +256,7 @@ def launch_setup(context):
                 package='vins_px4',
                 executable='gps_noise_node',
                 name='gps_noise_node',
-                namespace='px4_1',
+                namespace='drone_1',
                 output='log',
                 arguments=['--ros-args', '--log-level', 'WARN'],
                 parameters=[{'use_sim_time': True}],
@@ -278,7 +278,7 @@ def launch_setup(context):
     			package='global_fusion',
     			executable='global_fusion_node',
     			name='global_fusion_node',
-    			namespace='px4_1',
+    			namespace='drone_1',
     			output='log',
     			arguments=[vins_config_path, '--ros-args', '--log-level', 'WARN'],
     			parameters=[{'use_sim_time': True}],
@@ -302,7 +302,7 @@ def launch_setup(context):
     			package='vins_px4',
     			executable='path_planner_node',
     			name='path_planner_node',
-    			namespace='px4_1',
+    			namespace='drone_1',
     			output='screen',
     			parameters=[{
     				'use_sim_time': True,
@@ -322,7 +322,7 @@ def launch_setup(context):
                 package='octomap_server',
     			executable='octomap_server_node',
     			name='octomap_server_node',
-    			namespace='px4_1',
+    			namespace='drone_1',
     			output='screen',
     			parameters=[{
                     'use_sim_time': True,
@@ -349,7 +349,7 @@ def launch_setup(context):
     			package='vins_px4',
     			executable='bridge_node',
     			name='bridge_node',
-    			namespace='px4_1',
+    			namespace='drone_1',
     			output='screen',
     			parameters=[{'use_sim_time': True}],
     			remappings=[
@@ -371,7 +371,7 @@ def launch_setup(context):
    				package='vins_px4',
    				executable='odom2path_node',
    				name='odom2path_node',
-   				namespace='px4_1',
+   				namespace='drone_1',
     			output='screen',
     			parameters=[{'use_sim_time': True}],
     			remappings=[
@@ -389,7 +389,7 @@ def launch_setup(context):
    				package='vins_px4',
    				executable='cbfqp_timer_node',
    				name='cbfqp_timer_node',
-   				namespace='px4_1',
+   				namespace='drone_1',
     			output='screen',
     			parameters=[{'use_sim_time': True}],
                 remappings=[

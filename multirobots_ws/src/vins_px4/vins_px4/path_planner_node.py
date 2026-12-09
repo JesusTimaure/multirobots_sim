@@ -19,7 +19,7 @@ from vins_px4.planner_core import OctomapCollisionModel, planning_problem
 """
 ros2 run vins_px4 path_planner_server_node --ros-args -p octomap_path:=/home/multirobots/multirobots_ws/src/vins_px4/octomap_map/forest_ground_truth.bt
 
-ros2 action seFnd_goal -f /drone_1/compute_path px4_planner_interface/action/ComputePath "{goal: {x: 15.0, y: -5.0, z: 5.0}, computation_time: 2.0}"
+ros2 action send_goal -f /drone_1/compute_path px4_planner_interface/action/ComputePath "{goal: {x: 15.0, y: -5.0, z: 5.0}, computation_time: 2.0}"
 """
 
 class PathPlannerActionServer(Node):
