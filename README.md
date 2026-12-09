@@ -72,7 +72,7 @@ Fork of [JanekDev/VINS-Fusion-ROS2-humble-arm](https://github.com/JanekDev/VINS-
 
 - **vins_px4 &nbsp;:**
 
-Contains the nodes and launch files bridging the VINS-Fusion VIO pipeline with PX4. Includes `bridge_node` (forwards VIO odometry to PX4 as external vision data over μXRCE-DDS), `gps_noise_node` (simulates noisy GPS for fusion with GPS), `path_planner_server_node` and the Octomap integration (3D obstacle mapping from a pre-generated `.bt` file for path planning), and `cbfqp_timer_node` (publishes solve/run time metrics for the CBF-QP safety filter).
+Contains the nodes and launch files bridging the VINS-Fusion VIO pipeline with PX4. Includes `bridge_node` (forwards VIO odometry to PX4 as external vision data over μXRCE-DDS), `gps_noise_node` (simulates noisy GPS for fusion with GPS), `path_planner_node` and the Octomap integration (3D obstacle mapping from a pre-generated `.bt` file for path planning), `traj_gen_offboard_node` (to set the quadrotor in Offboard mode and forwarding the trajectory setpoint to the PX4 controller) and `cbfqp_timer_node` (publishes solve/run time metrics for the CBF-QP safety filter).
 
 - **px4_planner_interface &nbsp;:**
 
@@ -130,7 +130,7 @@ git submodule update --init --recursive
 ### -&nbsp; Build the docker image &nbsp;:
 	
 ```	
-docker build -f Docker/Dockerfile --tag cristal-container .
+docker build --network=host --build-arg USER_UID=$(id -u) -t cristal-container -f Docker/Dockerfile .
 ```
 
 ### -&nbsp; (Optional) Configuration to use GPU acceleration in Docker with NVIDIA GPUs (cf [nvidia_doc](https://docs.nvidia.com/ai-enterprise/deployment/vmware/latest/docker.html)) &nbsp;:
@@ -187,6 +187,11 @@ export __NV_PRIME_RENDER_OFFLOAD=1
 export __GLX_VENDOR_LIBRARY_NAME=nvidia
 ```
 
+If you want to open multiple terminal windows going to the same Docker container, run:
+```
+docker exec -it multirobots-sim bash
+```
+
 ### -&nbsp; Compile the first time (or after rebuilding the docker image) &nbsp;:
 
 - **Compile the PX4-Autopilot package &nbsp;:**
@@ -219,7 +224,7 @@ You can check if you have enough with the following command line :
 free -h
 ```
 
-If you don't, create a temporary swap file (you can replace the 4G with what is needed for you) :
+If you don't, you can either create a temporary swap file (you can replace the 4G with what is needed for you) or instead follow the steps in the next instruction:
 
 ```
 sudo fallocate -l 4G /swapfile
@@ -228,7 +233,8 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ```
 
-Then, I would recommend to compile only the ros_gz_bridge package first :
+I would recommend limiting the amount of cores involved in the computation. Currently the instruction suggests 6 cores
+to compile only the ros_gz_bridge package first :
 
 ```
 cd ~/multirobots_ws
@@ -236,11 +242,11 @@ export MAKEFLAGS=”-j6”
 colcon build --packages-select ros_gz_bridge
 ```
 
-Aftewards, compile the other packages :
+Aftewards, compile the other packages while specifying the amount of cores and also how many packages to compile at the same time, in the example I am limiting it to 3 packages for safety. This generates a slow but safe compilation:
 
 ```
 export MAKEFLAGS=”-j6”
-colcon build
+colcon build --parallel-workers 3
 source install/setup.bash
 ```
 
@@ -255,14 +261,17 @@ Launch arguments &nbsp;:
 | `headless` | bool | True | Choose whether you launch Gazebo in headless mode 
 | `rviz` | bool | True | Choose whether you launch Rviz or not |
 | `rosbag` | bool | False | Choose whether you register data with rosbag or not |
+| `vins_fusion` | bool | True | Choose whether to enable the VINS-Fusion pipeline |
+| `octomap` | bool | True | Enable Octomap 3D mapping |
 | `nb_summits` | int | 0 | Choose the number of Summit XL to spawn |
 | `nb_drones` | int | 1 | Choose the number of drones to spawn |
+| `nb_rangers` | int | 0 | Choose the number of ranger_mini to spawn |
 | `nb_rangers` | int | 0 | Choose the number of ranger_mini to spawn |
 
 Command (example) &nbsp;:
 
 ```
-ros2 launch gazebo_sim multirobots_simu.launch.py rviz:=True rosbag:=true nb_drones:=3
+ros2 launch vins_px4 multirobots_vins.launch.py
 ```
 
 - **Play a rosbag &nbsp;:**
@@ -292,7 +301,7 @@ Node arguments &nbsp;:
 Command (example) &nbsp;:
 
 ```
-ros2 run gazebo_sim px4_teleop --ros-args -p drone_id:=2
+ros2 run gazebo_sim px4_teleop --ros-args -p drone_id:1
 ```
 
 - **Run follow path nodes &nbsp;:**
