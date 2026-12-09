@@ -1,0 +1,1072 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 0
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+      Splitter Ratio: 0.5
+    Tree Height: 196
+  - Class: rviz_common/Selection
+    Name: Selection
+  - Class: rviz_common/Tool Properties
+    Expanded:
+      - /2D Goal Pose1
+      - /Publish Point1
+    Name: Tool Properties
+    Splitter Ratio: 0.5886790156364441
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+  - Class: rviz_common/Time
+    Experimental: false
+    Name: Time
+    SyncMode: 0
+    SyncSource: LaserScan
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Frame Timeout: 15
+      Frames:
+        All Enabled: false
+        base_link:
+          Value: true
+        camera_link:
+          Value: true
+        depth_camera_link:
+          Value: true
+        link:
+          Value: true
+        ranger_mini_1/base_link:
+          Value: true
+        ranger_mini_1/fl_steering_wheel_link:
+          Value: true
+        ranger_mini_1/fl_wheel_link:
+          Value: true
+        ranger_mini_1/fr_steering_wheel_link:
+          Value: true
+        ranger_mini_1/fr_wheel_link:
+          Value: true
+        ranger_mini_1/ranger_mini_depth_camera_depth_frame:
+          Value: true
+        ranger_mini_1/ranger_mini_depth_camera_depth_optical_frame:
+          Value: true
+        ranger_mini_1/ranger_mini_depth_camera_link:
+          Value: true
+        ranger_mini_1/ranger_mini_depth_camera_rgb_frame:
+          Value: true
+        ranger_mini_1/ranger_mini_depth_camera_rgb_optical_frame:
+          Value: true
+        ranger_mini_1/ranger_mini_front_laser_base_link:
+          Value: true
+        ranger_mini_1/ranger_mini_front_laser_link:
+          Value: true
+        ranger_mini_1/ranger_mini_gps_base_link:
+          Value: true
+        ranger_mini_1/ranger_mini_gps_link:
+          Value: true
+        ranger_mini_1/ranger_mini_imu_base_link:
+          Value: true
+        ranger_mini_1/ranger_mini_imu_link:
+          Value: true
+        ranger_mini_1/rl_steering_wheel_link:
+          Value: true
+        ranger_mini_1/rl_wheel_link:
+          Value: true
+        ranger_mini_1/rr_steering_wheel_link:
+          Value: true
+        ranger_mini_1/rr_wheel_link:
+          Value: true
+        rotor_0:
+          Value: true
+        rotor_1:
+          Value: true
+        rotor_2:
+          Value: true
+        rotor_3:
+          Value: true
+        summit_xl_1/summit_xl_back_left_wheel:
+          Value: true
+        summit_xl_1/summit_xl_back_right_wheel:
+          Value: true
+        summit_xl_1/summit_xl_base_docking_contact_link:
+          Value: true
+        summit_xl_1/summit_xl_base_footprint:
+          Value: true
+        summit_xl_1/summit_xl_base_link:
+          Value: true
+        summit_xl_1/summit_xl_camera_base_link:
+          Value: true
+        summit_xl_1/summit_xl_camera_frame_link:
+          Value: true
+        summit_xl_1/summit_xl_camera_optical_frame_link:
+          Value: true
+        summit_xl_1/summit_xl_camera_pan_link:
+          Value: true
+        summit_xl_1/summit_xl_camera_tilt_link:
+          Value: true
+        summit_xl_1/summit_xl_depth_camera_depth_frame:
+          Value: true
+        summit_xl_1/summit_xl_depth_camera_depth_optical_frame:
+          Value: true
+        summit_xl_1/summit_xl_depth_camera_link:
+          Value: true
+        summit_xl_1/summit_xl_depth_camera_rgb_frame:
+          Value: true
+        summit_xl_1/summit_xl_depth_camera_rgb_optical_frame:
+          Value: true
+        summit_xl_1/summit_xl_front_laser_base_link:
+          Value: true
+        summit_xl_1/summit_xl_front_laser_link:
+          Value: true
+        summit_xl_1/summit_xl_front_left_wheel:
+          Value: true
+        summit_xl_1/summit_xl_front_right_wheel:
+          Value: true
+        summit_xl_1/summit_xl_gps_base_link:
+          Value: true
+        summit_xl_1/summit_xl_gps_link:
+          Value: true
+        summit_xl_1/summit_xl_imu_base_link:
+          Value: true
+        summit_xl_1/summit_xl_imu_link:
+          Value: true
+        summit_xl_1/summit_xl_odom:
+          Value: false
+        world:
+          Value: false
+      Marker Scale: 1
+      Name: TF
+      Show Arrows: false
+      Show Axes: false
+      Show Names: false
+      Tree:
+        world:
+          base_link:
+            camera_link:
+              {}
+            depth_camera_link:
+              {}
+            link:
+              {}
+            rotor_0:
+              {}
+            rotor_1:
+              {}
+            rotor_2:
+              {}
+            rotor_3:
+              {}
+          ranger_mini_1/base_link:
+            ranger_mini_1/fl_steering_wheel_link:
+              ranger_mini_1/fl_wheel_link:
+                {}
+            ranger_mini_1/fr_steering_wheel_link:
+              ranger_mini_1/fr_wheel_link:
+                {}
+            ranger_mini_1/ranger_mini_depth_camera_link:
+              ranger_mini_1/ranger_mini_depth_camera_depth_frame:
+                ranger_mini_1/ranger_mini_depth_camera_depth_optical_frame:
+                  {}
+              ranger_mini_1/ranger_mini_depth_camera_rgb_frame:
+                ranger_mini_1/ranger_mini_depth_camera_rgb_optical_frame:
+                  {}
+            ranger_mini_1/ranger_mini_front_laser_base_link:
+              ranger_mini_1/ranger_mini_front_laser_link:
+                {}
+            ranger_mini_1/ranger_mini_gps_base_link:
+              ranger_mini_1/ranger_mini_gps_link:
+                {}
+            ranger_mini_1/ranger_mini_imu_base_link:
+              ranger_mini_1/ranger_mini_imu_link:
+                {}
+            ranger_mini_1/rl_steering_wheel_link:
+              ranger_mini_1/rl_wheel_link:
+                {}
+            ranger_mini_1/rr_steering_wheel_link:
+              ranger_mini_1/rr_wheel_link:
+                {}
+          summit_xl_1/summit_xl_odom:
+            summit_xl_1/summit_xl_base_footprint:
+              summit_xl_1/summit_xl_base_link:
+                summit_xl_1/summit_xl_back_left_wheel:
+                  {}
+                summit_xl_1/summit_xl_back_right_wheel:
+                  {}
+                summit_xl_1/summit_xl_base_docking_contact_link:
+                  {}
+                summit_xl_1/summit_xl_camera_base_link:
+                  summit_xl_1/summit_xl_camera_pan_link:
+                    summit_xl_1/summit_xl_camera_tilt_link:
+                      summit_xl_1/summit_xl_camera_frame_link:
+                        summit_xl_1/summit_xl_camera_optical_frame_link:
+                          {}
+                summit_xl_1/summit_xl_depth_camera_link:
+                  summit_xl_1/summit_xl_depth_camera_depth_frame:
+                    summit_xl_1/summit_xl_depth_camera_depth_optical_frame:
+                      {}
+                  summit_xl_1/summit_xl_depth_camera_rgb_frame:
+                    summit_xl_1/summit_xl_depth_camera_rgb_optical_frame:
+                      {}
+                summit_xl_1/summit_xl_front_laser_base_link:
+                  summit_xl_1/summit_xl_front_laser_link:
+                    {}
+                summit_xl_1/summit_xl_front_left_wheel:
+                  {}
+                summit_xl_1/summit_xl_front_right_wheel:
+                  {}
+                summit_xl_1/summit_xl_gps_base_link:
+                  summit_xl_1/summit_xl_gps_link:
+                    {}
+                summit_xl_1/summit_xl_imu_base_link:
+                  summit_xl_1/summit_xl_imu_link:
+                    {}
+      Update Interval: 0
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /summit_xl_1/robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        summit_xl_back_left_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_back_right_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_base_docking_contact_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_base_footprint:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_camera_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_camera_frame_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_camera_optical_frame_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_camera_pan_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_camera_tilt_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_depth_camera_depth_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_depth_camera_depth_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_depth_camera_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_depth_camera_rgb_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_depth_camera_rgb_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_front_laser_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_front_laser_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_front_left_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_front_right_wheel:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_gps_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_gps_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        summit_xl_imu_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        summit_xl_imu_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: RobotModel
+      TF Prefix: summit_xl_1
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/LaserScan
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 0
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: LaserScan
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.10000000149011612
+      Style: Points
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /summit_xl_1/scan
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Class: rviz_default_plugins/Camera
+      Enabled: true
+      Far Plane Distance: 100
+      Image Rendering: background and overlay
+      Name: Camera
+      Overlay Alpha: 0.5
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /summit_xl_1/color/image_raw
+      Value: true
+      Visibility:
+        Camera: true
+        Grid: true
+        LaserScan: true
+        PointCloud2: true
+        RobotModel: true
+        TF: true
+        Value: true
+      Zoom Factor: 1
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 2.2453036308288574
+        Min Value: -0.3674755394458771
+        Value: true
+      Axis: Z
+      Channel Name: x
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 3.7436022758483887
+      Min Color: 0; 0; 0
+      Min Intensity: -0.15530918538570404
+      Name: PointCloud2
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /summit_xl_1/depth/image_raw/points
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /px1/robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        camera_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        depth_camera_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rotor_0:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rotor_1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rotor_2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rotor_3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: RobotModel
+      TF Prefix: ""
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/LaserScan
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 0
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: LaserScan
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /world/forest/model/x500_1/link/link/sensor/lidar_2d_v2/scan
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Class: rviz_default_plugins/Camera
+      Enabled: true
+      Far Plane Distance: 100
+      Image Rendering: background and overlay
+      Name: Camera
+      Overlay Alpha: 0.5
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /world/forest/model/x500_1/link/camera_link/sensor/imager/image
+      Value: true
+      Visibility:
+        Camera: true
+        Grid: true
+        LaserScan: true
+        PointCloud2: true
+        RobotModel: true
+        TF: true
+        Value: true
+      Zoom Factor: 1
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: x
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 14.241301536560059
+      Min Color: 0; 0; 0
+      Min Intensity: 0.4463179111480713
+      Name: PointCloud2
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /world/forest/model/x500_1/link/depth_camera_link/sensor/StereoOV7251/depth_image/points
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ranger_mini_1/robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fl_steering_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fl_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fr_steering_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fr_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ranger_mini_depth_camera_depth_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        ranger_mini_depth_camera_depth_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        ranger_mini_depth_camera_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ranger_mini_depth_camera_rgb_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ranger_mini_depth_camera_rgb_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ranger_mini_front_laser_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ranger_mini_front_laser_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        ranger_mini_gps_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ranger_mini_gps_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        ranger_mini_imu_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        ranger_mini_imu_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rl_steering_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rl_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rr_steering_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rr_wheel_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: RobotModel
+      TF Prefix: ranger_mini_1
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/LaserScan
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 0
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: LaserScan
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ranger_mini_1/scan
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Class: rviz_default_plugins/Camera
+      Enabled: true
+      Far Plane Distance: 100
+      Image Rendering: background and overlay
+      Name: Camera
+      Overlay Alpha: 0.5
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ranger_mini_1/color/image_raw
+      Value: true
+      Visibility:
+        Camera: true
+        Grid: true
+        LaserScan: true
+        PointCloud2: true
+        RobotModel: true
+        TF: true
+        Value: true
+      Zoom Factor: 1
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: x
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 3.60443115234375
+      Min Color: 0; 0; 0
+      Min Intensity: 0.17057964205741882
+      Name: PointCloud2
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /ranger_mini_1/depth/image_raw/points
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 0; 0
+      Enabled: true
+      Head Diameter: 0.3
+      Head Length: 0.2
+      Length: 0.3
+      Line Style: Lines
+      Line Width: 0.03
+      Name: VINS Estimated Path (No GPS)
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.1
+      Shaft Length: 0.1
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /path
+      Value: true
+
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 0; 255; 0
+      Enabled: true
+      Head Diameter: 0.3
+      Head Length: 0.2
+      Length: 0.3
+      Line Style: Lines
+      Line Width: 0.03
+      Name: VINS Estimated Path (Global)
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.1
+      Shaft Length: 0.1
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone_1/global_path
+      Value: true  
+
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 165; 0
+      Enabled: true
+      Head Diameter: 0.3
+      Head Length: 0.2
+      Length: 0.3
+      Line Style: Lines
+      Line Width: 0.03
+      Name: Ground Truth Path
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.1
+      Shaft Length: 0.1
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone_1/ground_truth_path
+      Value: true  
+  
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Path Markers
+      Namespaces:
+        planner: true
+        planner_start_goal: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone_1/planner_markers
+      Value: true  
+      
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 165; 0
+      Enabled: true
+      Head Diameter: 0.3
+      Head Length: 0.2
+      Length: 0.3
+      Line Style: Lines
+      Line Width: 0.1
+      Name: Ruckig Predictive Trajectory
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.1
+      Shaft Length: 0.1
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone_1/predicted_trajectory
+      Value: true  
+      
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Tree Branches
+      Namespaces:
+        planner_tree: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone_1/planner_edges_markers
+      Value: true   
+    - Alpha: 1
+      Class: octomap_rviz_plugins/OccupancyGrid
+      Enabled: true
+      Name: Octomap 3D Binary Tree
+      Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /drone_1/octomap_binary
+      Tree Depth: 16
+      Value: true
+      Voxel Coloring: Z-Axis      
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+      Line color: 128; 128; 0
+    - Class: rviz_default_plugins/SetInitialPose
+      Covariance x: 0.25
+      Covariance y: 0.25
+      Covariance yaw: 0.06853891909122467
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /goal_pose
+    - Class: rviz_default_plugins/PublishPoint
+      Single click: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /clicked_point
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 11.752038955688477
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0.926760196685791
+        Y: 0.21308431029319763
+        Z: -0.9804226756095886
+      Focal Shape Fixed Size: false
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.2703990340232849
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+      Yaw: 2.923591136932373
+    Saved: ~
+Window Geometry:
+  Camera:
+    collapsed: false
+  Displays:
+    collapsed: false
+  Height: 846
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd0000000400000000000001ce000002b4fc020000000bfb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000a3fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003b000000ff000000c700fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000000c00430061006d00650072006101000001400000008b0000002800fffffffb0000000c00430061006d00650072006101000001d10000008b0000002800fffffffb0000000c00430061006d00650072006101000002620000008d0000002800ffffff00000001000002ea000002b4fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000003b000002b4000000a000fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000004b00000003efc0100000002fb0000000800540069006d00650100000000000004b00000025300fffffffb0000000800540069006d00650100000000000004500000000000000000000002dc000002b400000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Selection:
+    collapsed: false
+  Time:
+    collapsed: false
+  Tool Properties:
+    collapsed: false
+  Views:
+    collapsed: false
+  Width: 1200
+  X: 514
+  Y: 133

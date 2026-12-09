@@ -1,0 +1,84 @@
+%YAML:1.0
+
+File.version: "1.0"
+
+Camera.type: "PinHole"
+
+# --- Camera1 = left (cam0.yaml) ---
+Camera1.fx: 269.1
+Camera1.fy: 269.1
+Camera1.cx: 320.0
+Camera1.cy: 240.0
+Camera1.k1: 0.0
+Camera1.k2: 0.0
+Camera1.p1: 0.0
+Camera1.p2: 0.0
+
+# --- Camera2 = right (cam1.yaml) ---
+Camera2.fx: 269.1
+Camera2.fy: 269.1
+Camera2.cx: 320.0
+Camera2.cy: 240.0
+Camera2.k1: 0.0
+Camera2.k2: 0.0
+Camera2.p1: 0.0
+Camera2.p2: 0.0
+
+Camera.width: 640
+Camera.height: 480
+Camera.fps: 30          # matches stereo_cam model.sdf's <update_rate>30</update_rate>, not an arbitrary default
+Camera.RGB: 1           # NOT derived from VINS config -- no equivalent field there
+
+# baseline * fx = 0.08 * 269.1 (see derivation above)
+Camera.bf: 21.528
+
+# NOT derived from VINS config -- standard ORB-SLAM3 stereo default, consider tuning
+Stereo.ThDepth: 40.0
+
+# Transform from cam2 (right) to cam1 (left), derived from body_T_cam0/body_T_cam1
+# above: pure 0.08m translation along camera-local x, rotation cancels out
+Stereo.T_c1_c2: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [1.0, 0.0, 0.0, 0.08,
+          0.0, 1.0, 0.0, 0.0,
+          0.0, 0.0, 1.0, 0.0,
+          0.0, 0.0, 0.0, 1.0]
+
+# Transform from camera to body/IMU frame -- identical to VINS's body_T_cam0
+IMU.T_b_c1: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [0.0, 0.0, 1.0, -0.03,
+          -1.0, 0.0, 0.0, 0.04,
+          0.0, -1.0, 0.0, 0.242,
+          0.0, 0.0, 0.0, 1.0]
+
+# Directly mapped from x500_stereo_config.yaml's acc_n/gyr_n/acc_w/gyr_w
+IMU.NoiseGyro: 0.0008726646
+IMU.NoiseAcc: 0.00686
+IMU.GyroWalk: 0.0001
+IMU.AccWalk: 0.001
+IMU.Frequency: 250.0     # matches x500_base model.sdf's IMU <update_rate>250</update_rate>, not the EuRoC example's 200
+
+# NOT derived from VINS config -- standard ORB-SLAM3 ORB feature-extraction defaults
+ORBextractor.nFeatures: 1200
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+# NOT derived from VINS config -- Pangolin viewer display settings, cosmetic only
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0
+

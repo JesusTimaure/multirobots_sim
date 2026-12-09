@@ -7,11 +7,15 @@ xhost +local:multirobots # Needed to allow acces to the X11 server and use graph
 
 # Run the docker container with NVIDIA GPU
 # -v is used to mount the folders from host, so that you can use & modify them in the container
-docker run --security-opt seccomp=unconfined --runtime=nvidia --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all -it --rm --user="multirobots" --env="DISPLAY" \
+docker run --name multirobots_sim --security-opt seccomp=unconfined -it --rm --user="multirobots" --env="DISPLAY" \
 --env="QT_X11_NO_MITSHM=1" \
+--env="DRI_PRIME=1" \
 --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
 --net host \
 --device /dev/dri \
+--device /dev/kfd \
+--group-add $(getent group video | cut -d: -f3) \
+--group-add $(getent group render | cut -d: -f3) \
 -v /dev/dri:/dev/dri \
 -v $PWD/multirobots_ws:/home/multirobots/multirobots_ws \
 -v $PWD/.git:/home/multirobots/.git \

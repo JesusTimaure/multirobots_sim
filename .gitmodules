@@ -26,3 +26,7 @@
 	path = multirobots_ws/src/ugv_gazebo_sim
 	url = https://github.com/Adrien420/ugv_gazebo_sim.git
 	branch = humble
+[submodule "multirobots_ws/src/VINS-Fusion-ROS2-humble"]
+	path = multirobots_ws/src/VINS-Fusion-ROS2-humble
+	url = https://github.com/JesusTimaure/VINS-Fusion-ROS2-humble-arm.git
+	branch = master

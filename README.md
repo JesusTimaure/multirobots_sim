@@ -66,6 +66,18 @@ Contains several other packages needed for this project.
 
 Provides a plugin that automatically converts sdf files published via robot_state_publisher.
 
+- **VINS-Fusion-ROS2-humble &nbsp;:**
+
+Fork of [JanekDev/VINS-Fusion-ROS2-humble-arm](https://github.com/JanekDev/VINS-Fusion-ROS2-humble-arm), itself a ROS2 Humble port of [HKUST-Aerial-Robotics/VINS-Fusion](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion). Provides the `vins` and `global_fusion` nodes used for the stereo visual-inertial odometry (VIO) pipeline, which estimates the drone's pose from its onboard stereo camera and IMU.
+
+- **vins_px4 &nbsp;:**
+
+Contains the nodes and launch files bridging the VINS-Fusion VIO pipeline with PX4. Includes `bridge_node` (forwards VIO odometry to PX4 as external vision data over μXRCE-DDS), `gps_noise_node` (simulates noisy GPS for fusion with GPS), `path_planner_server_node` and the Octomap integration (3D obstacle mapping from a pre-generated `.bt` file for path planning), and `cbfqp_timer_node` (publishes solve/run time metrics for the CBF-QP safety filter).
+
+- **px4_planner_interface &nbsp;:**
+
+Defines the ROS2 action interface used by `path_planner_node` and `traj_gen_offboard_node` in `vins_px4` to request and track drone path-planning goals.
+
 ## Installation
 	
 ### -&nbsp; Install & setup docker (based on this [tutorial](https://faun.pub/ros2-humble-gui-docker-container-a-step-by-step-guide-c541b73fe141)) &nbsp;:
@@ -97,7 +109,7 @@ Then restart the system to apply the group changes.
 
 - **Clone the main repository &nbsp;:**
 ```
-git clone --recursive https://github.com/Adrien420/multirobots_sim.git
+git clone --recursive https://github.com/JesusTimaure/multirobots_sim.git
 
 # Install Git LFS to pull large files
 cd multirobots_sim/
@@ -162,7 +174,7 @@ sudo systemctl restart docker
 ./Docker/docker_run_intel.sh
 ```
 
-If you are using NVIDIA GPU acceleration, run this script instead :
+If you are using NVIDIA GPU acceleration, it is recommended to run this script instead:
 
 ```
 ./Docker/docker_run_nvidia.sh
@@ -183,9 +195,6 @@ export __GLX_VENDOR_LIBRARY_NAME=nvidia
 cd ~/multirobots_ws/src/PX4-Autopilot
 make clean
 make distclean
-pip3 install kconfiglib
-pip3 install jsonschema
-pip3 install pyros-genmsg
 make px4_sitl 
 ```
 
@@ -223,12 +232,14 @@ Then, I would recommend to compile only the ros_gz_bridge package first :
 
 ```
 cd ~/multirobots_ws
+export MAKEFLAGS=”-j6”
 colcon build --packages-select ros_gz_bridge
 ```
 
 Aftewards, compile the other packages :
 
 ```
+export MAKEFLAGS=”-j6”
 colcon build
 source install/setup.bash
 ```
@@ -241,9 +252,10 @@ Launch arguments &nbsp;:
 
 | Argument | Type | Default Value | Usage |
 | :---: | :---: | :---: | :---: |
-| `rviz` | bool | False | Choose whether you launch Rviz or not |
-| `rosbag` | bool | false | Choose whether you register data with rosbag or not |
-| `nb_summits` | int | 1 | Choose the number of Summit XL to spawn |
+| `headless` | bool | True | Choose whether you launch Gazebo in headless mode 
+| `rviz` | bool | True | Choose whether you launch Rviz or not |
+| `rosbag` | bool | False | Choose whether you register data with rosbag or not |
+| `nb_summits` | int | 0 | Choose the number of Summit XL to spawn |
 | `nb_drones` | int | 1 | Choose the number of drones to spawn |
 | `nb_rangers` | int | 0 | Choose the number of ranger_mini to spawn |
 

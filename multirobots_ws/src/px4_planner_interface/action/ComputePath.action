@@ -1,0 +1,14 @@
+# ComputePath.action
+# Request: goal position and the time for path computation
+geometry_msgs/Point goal
+float32 computation_time
+builtin_interfaces/Time goal_timestamp
+---
+# Result: returns the path, a boolean declaring success and a string message
+nav_msgs/Path path
+bool success
+string message
+---
+# Feedback
+# Single status update sent when planning begins. No live progress
+string status
