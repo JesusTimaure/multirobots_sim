@@ -4,6 +4,8 @@ This project provides a simulator running on Ubuntu 22.04 with ROS Humble, withi
 
 The primary purpose of this simulation is to provide a reliable tool for developing, testing and saving data relating to autonomy algorithms, particularly in the areas of exploration, navigation and perception. More specifically, it aims to provide an environment suitable for algorithms designed to enable mobile ground and air robots to collaborate in an unstructured environment (in this case, a non-urban setting).
 
+It is important to point out the original simulation environment was created for a multi-agent context that could allow multiple drones in the simulation. However, the added modules for Visual-SLAM, path planning and trajectory generation were only created for a single vehicle context. Meaning that for the full test of such modules, it is recommended to keep the number of quadrotors in 1.
+
 ![Screenshot of a simulation in Gazebo & Rviz of 1 drone and one Summit XL](/Images/screenshot_simu.png)
 
 ## Table of Contents
