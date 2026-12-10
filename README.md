@@ -323,7 +323,7 @@ Node arguments &nbsp;:
 | :---: | :---: | :---: | :---: | :---: |
 | px4_follow_path.py | `drone_id` | int | 1 | ID of the drone you want to control |
 | summit_follow_path.py | `summit_id` | int | 1 | ID of the Summit XL you want to control |
-| ranger_mini_follow_path.py | `ranger_id` | int | 1 | ID of the Ranfer Mini you want to control |
+| ranger_mini_follow_path.py | `ranger_id` | int | 1 | ID of the Ranger Mini you want to control |
 | x (any) | `path_name` | str | path1 (or square for the ranger) | Name of the path to follow (defined in the `config/robot_name_path.yaml` config file) |
 
 Command (example) &nbsp;:
