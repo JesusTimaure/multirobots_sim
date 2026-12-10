@@ -180,8 +180,7 @@ If you are using NVIDIA GPU acceleration, it is recommended to run this script i
 ./Docker/docker_run_nvidia.sh
 ```
 
-Then, export these environment variables :
-
+Then, export these environment variables when inside the Docker container:
 ```
 export __NV_PRIME_RENDER_OFFLOAD=1
 export __GLX_VENDOR_LIBRARY_NAME=nvidia
@@ -195,7 +194,7 @@ docker exec -it multirobots_sim bash
 ### -&nbsp; Compile the first time &nbsp;:
 
 - **Compile the PX4-Autopilot package &nbsp;:**
-
+Inside the Docker container, run:
 ```
 cd ~/multirobots_ws/src/PX4-Autopilot
 make clean
@@ -238,7 +237,7 @@ source install/setup.bash
 ### -&nbsp; Run launch files & nodes &nbsp;:
 
 - **Launch the simulation &nbsp;:**
-
+Launching the simulation, compiling ros2 packages and running all ros2 nodes and launch files should only be done when inside the Docker container
 Launch arguments &nbsp;:
 
 | Argument | Type | Default Value | Usage |
