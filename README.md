@@ -24,7 +24,7 @@ Contains the launch files and nodes used to run the simulation & control the rob
 
 - **PX4-Autopilot &nbsp;:**
 
-Contains, among other things, the drone's description files (in sdf format), located in the `Tools/simulation/gz` folder. It also contains the source code for the PX4 firmware, which is the software that enables the drone to operate. Furthermore, communication between the drone's topics  and those of ROS2 is provided by the μXRCE-DDS communication middleware. The PX4 firmware, which manages the drone as a whole, directly contains the client part of that middleware. PX4-Autopilot also containts the modified Position Controller with the added CBF-QP safety filters on the commanded velocity.
+Contains, among other things, the drone's description files (in sdf format), located in the `Tools/simulation/gz` folder. It also contains the source code for the PX4 firmware, which is the software that enables the drone to operate. Furthermore, communication between the drone's topics  and those of ROS2 is provided by the μXRCE-DDS communication middleware. The PX4 firmware, which manages the drone as a whole, directly contains the client part of that middleware. PX4-Autopilot also containts the modified Position Controller with the added CBF-QP safety filter on the commanded velocity.
 
 - **Micro-XRCE-DDS-Agent &nbsp;:**
 
@@ -192,7 +192,7 @@ If you want to open multiple terminal windows going to the same Docker container
 docker exec -it multirobots_sim bash
 ```
 
-### -&nbsp; Compile the first time (or after rebuilding the docker image) &nbsp;:
+### -&nbsp; Compile the first time &nbsp;:
 
 - **Compile the PX4-Autopilot package &nbsp;:**
 
@@ -220,8 +220,7 @@ sudo mkswap /swapfile
 sudo swapon /swapfile
 ```
 Or instead follow the steps in the next instruction:
-I would recommend limiting the amount of cores involved in the computation. Currently the instruction suggests 6 cores
-to compile only the ros_gz_bridge package first :
+I would recommend limiting the amount of cores involved in the computation. Currently the instruction suggests 6 cores to compile only the ros_gz_bridge package first :
 
 ```
 cd ~/multirobots_ws
@@ -274,7 +273,7 @@ In QGroundControl go to the top left icon -> Vehicle Configuration -> Parameters
 | EKF2_EV_POS_Z | 0 | 0 offset between visual-SLAM estimation and vehicle's body frame |
 
 - **Commanding the drone &nbsp;:**
-To properly use the drone and direct its movement, 3 terminal are windows, one for the user to run
+To properly use the drone and direct its movement, 3 terminal windows are used, one for the user to launch the simulated environment
 ```
 ros2 launch vins_px4 multirobots_vins.launch.py
 ```
@@ -282,7 +281,7 @@ The second one to run the trajectory generator which will make the drone take of
 ```
 ros2 run vins_px4 traj_gen_offboard_node --ros-args -p use_sim_time:=true
 ```
-The third one the user publishes the goal coordinates to the ROS 2 structure. Here in the command there is the example of the goal coordinates of {x: 23.0, y: -15.0, z: 6.0}. These could be swapped with other valid coordinates
+On the third one, the user publishes the goal coordinates to the ROS 2 structure. Here in the example, the goal coordinates are {x: 23.0, y: -15.0, z: 6.0}. These could be swapped with other valid coordinates
 ```
 ros2 topic pub /drone_1/new_goal geometry_msgs/msg/Point "{x: 23.0, y: -15.0, z: 6.0}" -1
 ```
@@ -335,27 +334,6 @@ ros2 run gazebo_sim summit_follow_path --ros-args -p summit_id:=2 -p path_name:=
 ```
 
 ## Troubleshooting
-
-### -&nbsp; Launch file not working after running a new instance of a Docker container &nbsp;:
-
-Normally, once everything has been compiled the first time, everything should work out of the box each time.
-However, in a recent installation, I found it wouldn't work when running a new container, without compiling the Micro-XRCE-DDS-Agent package again.
-
-In that case, the easiest fix for now is just to recompile it each time, with :
-
-```
-cd ~/multirobots_ws/src/Micro-XRCE-DDS-Agent/
-mkdir -p build
-cd build
-cmake ..
-make
-sudo make install
-sudo ldconfig
-
-cd ~/multirobots_ws
-colcon build
-```
-
 ### -&nbsp; Launch file not working all of a sudden in the same Docker container &nbsp;:
 
 If nothing has been changed in the project, it is usually caused by a gz instance still running.
