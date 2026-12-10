@@ -24,7 +24,7 @@ Contains the launch files and nodes used to run the simulation & control the rob
 
 - **PX4-Autopilot &nbsp;:**
 
-Contains, among other things, the drone's description files (in sdf format), located in the `Tools/simulation/gz` folder. It also contains the source code for the PX4 firmware, which is the software that enables the drone to operate. Furthermore, communication between the drone's topics  and those of ROS2 is provided by the μXRCE-DDS communication middleware. The PX4 firmware, which manages the drone as a whole, directly contains the client part of that middleware. PX4-Autopilot also containts the modified Position Controller with the added CBF-QP safety filter on the commanded velocity.
+Contains, among other things, the drone's description files (in sdf format), located in the `Tools/simulation/gz` folder. It also contains the source code for the PX4 firmware, which is the software that enables the drone to operate. Furthermore, communication between the drone's topics  and those of ROS2 is provided by the μXRCE-DDS communication middleware. The PX4 firmware, which manages the drone as a whole, directly contains the client part of that middleware. PX4-Autopilot also contains the modified Position Controller with the added CBF-QP safety filter on the commanded velocity.
 
 - **Micro-XRCE-DDS-Agent &nbsp;:**
 
@@ -48,7 +48,7 @@ Contains the description files of a variety of sensors for the Summit XL.
 
 - **ugv_gazebo_sim &nbsp;:**
 
-Contains the files needed for the simulation of some Agilex's mobile robots. However the ranger mini is the only one to be implemented in this project, and some issues are still remaining. Especially, the controllers fail to load properly quite frequently, making them kind of unsuable for now.
+Contains the files needed for the simulation of some Agilex's mobile robots. However the ranger mini is the only one to be implemented in this project, and some issues are still remaining. Especially, the controllers fail to load properly quite frequently, making them unusable for now.
 
 - **gz_ros2_control &nbsp;:**
 
@@ -219,19 +219,18 @@ sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
 ```
-Or instead follow the steps in the next instruction:
-I would recommend limiting the amount of cores involved in the computation. Currently the instruction suggests 6 cores to compile only the ros_gz_bridge package first :
+Or instead follow the steps in the next instruction: I would recommend limiting the amount of cores involved in the compilation. Currently the instruction suggests 6 cores to compile only the ros_gz_bridge package first :
 
 ```
 cd ~/multirobots_ws
-export MAKEFLAGS=”-j6”
+export MAKEFLAGS="-j6"
 colcon build --packages-select ros_gz_bridge
 ```
 
-Aftewards, compile the other packages while specifying the amount of cores and also how many packages to compile at the same time, in the example I am limiting it to 3 packages for safety. This generates a slow but safe compilation:
+Afterwards, compile the other packages while specifying the amount of cores and also how many packages to compile at the same time, in the example I am limiting it to 3 packages for safety. This generates a slow but safe compilation:
 
 ```
-export MAKEFLAGS=”-j6”
+export MAKEFLAGS="-j6"
 colcon build --parallel-workers 3
 source install/setup.bash
 ```
@@ -260,14 +259,13 @@ ros2 launch vins_px4 multirobots_vins.launch.py
 ```
 
 - **Parameters to modify in QGroundControl &nbsp;:**
-To properly forward visual-SLAM odometry estimations to the PX4 certain parameters must be set in QGroundControl
-In QGroundControl go to the top left icon -> Vehicle Configuration -> Parameters (in the bar on the left) -> Now set the following parameters
+To properly forward visual-SLAM odometry estimations to the PX4 certain parameters must be set in QGroundControl. In QGroundControl go to the top left icon -> Vehicle Configuration -> Parameters (in the bar on the left) -> Now set the following parameters
 
 | Parameter | Value | Meaning |
 | :---: | :---: | :---: |
 | EKF2_EV_CTRL | 11 | To receive horizontal position, vertical position and yaw from visual-SLAM|
 | EKF2_HGT_REF | 1 | To select GPS as the reference sensor for altitude estimation |
-| EKF2_EV_DELAY | 10 | Difference between timestamp between visual-SLAM estimations and IMU measurements in the drone's navigation filter |
+| EKF2_EV_DELAY | 10 | Difference between timestamps of visual-SLAM estimations and IMU measurements in the drone's navigation filter |
 | EKF2_DELAY_MAX | 500 | Maximum delay of all aiding sensors |
 | EKF2_EV_POS_X | 0 | 0 offset between visual-SLAM estimation and vehicle's body frame |
 | EKF2_EV_POS_Y | 0 | 0 offset between visual-SLAM estimation and vehicle's body frame |
@@ -309,7 +307,7 @@ Node arguments &nbsp;:
 | :---: | :---: | :---: | :---: | :---: |
 | px4_teleop.py | `drone_id` | int | 1 | ID of the drone you want to control |
 | summit_teleop.py | `summit_id` | int | 1 | ID of the Summit XL you want to control |
-| ranger_mini_teleop.py | `ranger_id` | int | 1 | ID of the Ranfer Mini you want to control |
+| ranger_mini_teleop.py | `ranger_id` | int | 1 | ID of the Ranger Mini you want to control |
 
 Command (example) &nbsp;:
 
