@@ -1,10 +1,8 @@
 # Multirobots Sim
 
-This project provides a simulator running on Ubuntu 22.04 with ROS Humble, within a virtualized environment thanks to Docker. The 3D simulation software used for this is Gazebo Harmonic, alongside Rviz2 for the visualization of sensors' data. The simulation platform features a heterogeneous fleet of robots, including Robotnik Summit XL ground robots and drones using the PX4 software. These robots operate within a non-structured virtual environment, modeled as a forest.
+This project provides a simulator running on Ubuntu 22.04 with ROS Humble, within a virtualized environment thanks to Docker. The 3D simulation software used for this is Gazebo Harmonic, alongside Rviz2 for the visualization of sensors' data, the visual-SLAM estimations and the obstacle-free paths. The original simulation platform features a heterogeneous fleet of robots, including Robotnik Summit XL ground robots and drones using the PX4 software. These robots operate within a non-structured virtual environment, modeled as a forest. However, the additions of the modules for visual-SLAM, path planning and trajectory generation are only applied on a singular drone context. The simulation pipeline also presents the novelty of a CBF-QP based safety filter on the commanded velocity of the vehicle such that it never exceeds a safe threshold.
 
 The primary purpose of this simulation is to provide a reliable tool for developing, testing and saving data relating to autonomy algorithms, particularly in the areas of exploration, navigation and perception. More specifically, it aims to provide an environment suitable for algorithms designed to enable mobile ground and air robots to collaborate in an unstructured environment (in this case, a non-urban setting).
-
-It is important to point out the original simulation environment was created for a multi-agent context that could allow multiple drones in the simulation. However, the added modules for Visual-SLAM, path planning and trajectory generation were only created for a single vehicle context. Meaning that for the full test of such modules, it is recommended to keep the number of quadrotors in 1.
 
 ![Screenshot of a simulation in Gazebo & Rviz of 1 drone and one Summit XL](/Images/screenshot_simu.png)
 
