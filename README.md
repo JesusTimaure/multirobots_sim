@@ -133,7 +133,7 @@ git submodule update --init --recursive
 docker build --network=host --build-arg USER_UID=$(id -u) -t cristal-container -f Docker/Dockerfile .
 ```
 
-### -&nbsp; (Optional) Configuration to use GPU acceleration in Docker with NVIDIA GPUs (cf [nvidia_doc](https://docs.nvidia.com/ai-enterprise/deployment/vmware/latest/docker.html)) &nbsp;:
+### -&nbsp; (Optional but recommended) Configuration to use GPU acceleration in Docker with NVIDIA GPUs (cf [nvidia_doc](https://docs.nvidia.com/ai-enterprise/deployment/vmware/latest/docker.html)) &nbsp;:
 
 - **Installation &nbsp;:**
 
