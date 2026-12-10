@@ -1,6 +1,6 @@
 # Multirobots Sim
 
-This project provides a simulator running on Ubuntu 22.04 with ROS Humble, within a virtualized environment thanks to Docker. The 3D simulation software used for this is Gazebo Harmonic, alongside Rviz2 for the visualization of sensors' data, the visual-SLAM estimations and the obstacle-free paths. The original simulation platform features a heterogeneous fleet of robots, including Robotnik Summit XL ground robots and drones using the PX4 software. These robots operate within a non-structured virtual environment, modeled as a forest. However, the additions of the modules for visual-SLAM, path planning and trajectory generation are only applied on a singular drone context. The simulation pipeline also presents the novelty of a CBF-QP based safety filter on the commanded velocity of the vehicle such that it never exceeds a safe threshold.
+This project provides a simulator running on Ubuntu 22.04 with ROS Humble, within a virtualized environment thanks to Docker. The 3D simulation software used for this is Gazebo Harmonic, alongside Rviz2 for the visualization of sensors' data, the visual-SLAM estimations and the obstacle-free paths. The original simulation platform features a heterogeneous fleet of robots, including Robotnik Summit XL ground robots and drones using the PX4 software. These robots operate within a non-structured virtual environment, modeled as a forest. However, the additions of the modules for visual-SLAM, path planning and trajectory generation are only applied on a singular drone context. The simulation pipeline also presents the novelty of a CBF-QP based safety filter on the commanded velocity of the quadrotor that it never exceeds a safe threshold.
 
 The primary purpose of this simulation is to provide a reliable tool for developing, testing and saving data relating to autonomy algorithms, particularly in the areas of exploration, navigation and perception. More specifically, it aims to provide an environment suitable for algorithms designed to enable mobile ground and air robots to collaborate in an unstructured environment (in this case, a non-urban setting).
 
@@ -24,7 +24,7 @@ Contains the launch files and nodes used to run the simulation & control the rob
 
 - **PX4-Autopilot &nbsp;:**
 
-Contains, among other things, the drone's description files (in sdf format), located in the `Tools/simulation/gz` folder. It also contains the source code for the PX4 firmware, which is the software that enables the drone to operate. Furthermore, communication between the drone's topics  and those of ROS2 is provided by the μXRCE-DDS communication middleware. The PX4 firmware, which manages the drone as a whole, directly contains the client part of that middleware.
+Contains, among other things, the drone's description files (in sdf format), located in the `Tools/simulation/gz` folder. It also contains the source code for the PX4 firmware, which is the software that enables the drone to operate. Furthermore, communication between the drone's topics  and those of ROS2 is provided by the μXRCE-DDS communication middleware. The PX4 firmware, which manages the drone as a whole, directly contains the client part of that middleware. PX4-Autopilot also containts the modified Position Controller with the added CBF-QP safety filters on the commanded velocity.
 
 - **Micro-XRCE-DDS-Agent &nbsp;:**
 
@@ -203,18 +203,6 @@ make distclean
 make px4_sitl 
 ```
 
-- **Compile the Micro-XRCE-DDS-Agent package &nbsp;:**
-
-```
-cd ~/multirobots_ws/src/Micro-XRCE-DDS-Agent/
-mkdir -p build
-cd build
-cmake ..
-make
-sudo make install
-sudo ldconfig
-```
-
 - **Compile the packages &nbsp;:**
 
 The ros_gz_bridge package needs about **8G of RAM** to compile without problems.  
@@ -224,15 +212,14 @@ You can check if you have enough with the following command line :
 free -h
 ```
 
-If you don't, you can either create a temporary swap file (you can replace the 4G with what is needed for you) or instead follow the steps in the next instruction:
-
+If you don't, you can either create a temporary swap file (you can replace the 4G with what is needed for you) 
 ```
 sudo fallocate -l 4G /swapfile
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
 ```
-
+Or instead follow the steps in the next instruction:
 I would recommend limiting the amount of cores involved in the computation. Currently the instruction suggests 6 cores
 to compile only the ros_gz_bridge package first :
 
@@ -276,6 +263,15 @@ ros2 launch vins_px4 multirobots_vins.launch.py
 - **Parameters to modify in QGroundControl &nbsp;:**
 To properly forward visual-SLAM odometry estimations to the PX4 certain parameters must be set in QGroundControl
 In QGroundControl go to the top left icon -> Vehicle Configuration -> Parameters (in the bar on the left) -> Now set the following parameters
+| Parameter | Value | Meaning |
+| :---: | :---: | :---: |
+| EKF2_EV_CTRL | 11 | To receive horizontal position, vertical position and yaw from visual-SLAM|
+| EKF2_HGT_REF | 1 | To select GPS as the reference sensor for altitude estimation |
+| EKF2_EV_DELAY | 10 | Difference between timestamp between visual-SLAM estimations and IMU measurements in the drone's navigation filter |
+| EKF2_DELAY_MAX | 500 | Maximum delay of all aiding sensors |
+| EKF2_EV_POS_X | 0 | 0 offset between visual-SLAM estimation and vehicle's body frame |
+| EKF2_EV_POS_Y | 0 | 0 offset between visual-SLAM estimation and vehicle's body frame |
+| EKF2_EV_POS_Z | 0 | 0 offset between visual-SLAM estimation and vehicle's body frame |
 
 - **Commanding the drone &nbsp;:**
 To properly use the drone and direct its movement, 3 terminal are windows, one for the user to run
