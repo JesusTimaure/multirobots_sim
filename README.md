@@ -262,6 +262,7 @@ ros2 launch vins_px4 multirobots_vins.launch.py
 - **Parameters to modify in QGroundControl &nbsp;:**
 To properly forward visual-SLAM odometry estimations to the PX4 certain parameters must be set in QGroundControl
 In QGroundControl go to the top left icon -> Vehicle Configuration -> Parameters (in the bar on the left) -> Now set the following parameters
+
 | Parameter | Value | Meaning |
 | :---: | :---: | :---: |
 | EKF2_EV_CTRL | 11 | To receive horizontal position, vertical position and yaw from visual-SLAM|
