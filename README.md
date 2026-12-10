@@ -267,10 +267,28 @@ Launch arguments &nbsp;:
 | `nb_drones` | int | 1 | Choose the number of drones to spawn |
 | `nb_rangers` | int | 0 | Choose the number of ranger_mini to spawn |
 
-Command (example) &nbsp;:
+Command for launching the simulation with visual-SLAM and path planning &nbsp;:
 
 ```
 ros2 launch vins_px4 multirobots_vins.launch.py
+```
+
+- **Parameters to modify in QGroundControl &nbsp;:**
+To properly forward visual-SLAM odometry estimations to the PX4 certain parameters must be set in QGroundControl
+In QGroundControl go to the top left icon -> Vehicle Configuration -> Parameters (in the bar on the left) -> Now set the following parameters
+
+- **Commanding the drone &nbsp;:**
+To properly use the drone and direct its movement, 3 terminal are windows, one for the user to run
+```
+ros2 launch vins_px4 multirobots_vins.launch.py
+```
+The second one to run the trajectory generator which will make the drone take off and increase its altitude by 3 m
+```
+ros2 run vins_px4 traj_gen_offboard_node --ros-args -p use_sim_time:=true
+```
+The third one the user publishes the goal coordinates to the ROS 2 structure. Here in the command there is the example of the goal coordinates of {x: 23.0, y: -15.0, z: 6.0}. These could be swapped with other valid coordinates
+```
+ros2 topic pub /drone_1/new_goal geometry_msgs/msg/Point "{x: 23.0, y: -15.0, z: 6.0}" -1
 ```
 
 - **Play a rosbag &nbsp;:**
